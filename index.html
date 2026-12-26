@@ -7,38 +7,129 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="dot"></span>
-      <span>LAYER</span>
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span>GitStore • Zero-Backend Git-Driven Commerce</span>
+      </div>
+      <div class="utility-right">
+        <button id="themeToggle" class="util-btn" aria-label="Toggle theme">☀️ Light Mode</button>
+        <span class="sep">|</span>
+        <span class="util-text">INR (₹)</span>
+        <span class="sep">|</span>
+        <a href="#products" class="util-link">Shop</a>
+      </div>
     </div>
-    <div class="actions">
-      <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products" />
-      <button id="themeToggle" class="btn-ghost" aria-label="Toggle theme">☀️</button>
-      <button id="cartToggle" class="btn-primary">
-        Cart (<span id="cartCount">0</span>)
-      </button>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand">gitstore<span class="brand-dot">.</span></a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#trending" class="nav-link" data-nav="trending">Trending</a>
+        <a href="#products" class="nav-link" data-nav="shop">Shop</a>
+        <a href="#products" class="nav-link" data-nav="deals">Deals</a>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+      </nav>
+
+      <div class="header-icons">
+        <button id="wishlistBtn" class="icon-btn" title="Wishlist" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span id="wishlistCount" class="icon-badge">0</span>
+        </button>
+
+        <button id="cartToggle" class="icon-btn cart-btn" title="Open cart" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span id="cartCount" class="icon-badge">0</span>
+          <span id="headerTotal" class="cart-total-text">₹0</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <p class="eyebrow">HAVE YOUR PRODUCT RIGHT AT YOUR DOORSTEP</p>
-      <h1>Every product is a commit.</h1>
-      <p class="subtitle">
-        Have a sip in your coffee and swipe...
-      </p>
+  <!-- Crimson Category + Search Bar (inspired by mekog. layout) -->
+  <div class="search-strip">
+    <div class="container search-strip-inner">
+      <div class="cat-dropdown-wrap">
+        <button id="catMenuBtn" class="all-cat-btn" aria-expanded="false">
+          <span class="hamburger">☰</span>
+          <span>ALL CATEGORIES</span>
+          <span class="caret">▾</span>
+        </button>
+        <div id="catDropdown" class="cat-dropdown hidden"></div>
+      </div>
+
+      <form id="searchForm" class="search-box" role="search">
+        <input id="searchInput" type="search" placeholder="Enter your keyword..." aria-label="Search products" />
+        <button type="submit" class="search-submit">Search</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hero Banner -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <p class="hero-eyebrow">NEW ARRIVAL • ZERO-BACKEND STORE</p>
+        <h1 id="heroTitle">Minimal Desk Setup<br />Mega Bundle</h1>
+        <p id="heroDesc" class="hero-desc">
+          Inventory, pricing, and stock live as JSON files in GitHub. Every commit updates the live storefront automatically.
+        </p>
+        <div class="hero-cta-row">
+          <button id="heroShopBtn" class="btn-crimson">Shop now</button>
+          <button id="heroFilterBtn" class="btn-outline-light">View In Stock</button>
+        </div>
+        <div class="hero-dots" role="tablist" aria-label="Hero slides">
+          <button class="dot active" data-slide="0" aria-label="Slide 1"></button>
+          <button class="dot" data-slide="1" aria-label="Slide 2"></button>
+          <button class="dot" data-slide="2" aria-label="Slide 3"></button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-preview">
+          <span class="preview-pill">Featured</span>
+          <div id="heroPreviewIcon" class="preview-icon">💡</div>
+          <strong id="heroPreviewName">Aero Minimal Desk Lamp</strong>
+          <span id="heroPreviewPrice" class="preview-price">₹1,899</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Trending Section -->
+  <main class="container main-content">
+    <section id="trending" class="trending-section">
+      <div class="section-header">
+        <h2>Search Trending</h2>
+        <div id="trendingTabs" class="trending-tabs"></div>
+      </div>
       <div id="catalogMeta" class="meta-bar">Loading catalog...</div>
+      <section id="productGrid" class="product-grid"></section>
     </section>
 
-    <div id="categoryFilters" class="filters"></div>
-    <section id="productGrid" class="grid"></section>
+    <section id="about" class="about-strip">
+      <div>
+        <h3>Every product is a Git commit.</h3>
+        <p>Edit any file in <code>products/</code> and push to <code>main</code>—GitHub Actions compiles <code>data/catalog.json</code> and deploys straight to GitHub Pages with zero backend costs.</p>
+      </div>
+      <a href="#home" class="btn-crimson">Back to Top</a>
+    </section>
   </main>
 
+  <!-- Cart Drawer -->
   <aside id="cartDrawer" class="drawer" aria-hidden="true">
     <div class="drawer-header">
       <h2>Your Cart</h2>
-      <button id="closeCart" class="btn-ghost" aria-label="Close cart">✕</button>
+      <button id="closeCart" class="icon-btn" aria-label="Close cart">✕</button>
     </div>
     <div id="cartItems" class="drawer-body"></div>
     <div class="drawer-footer">
@@ -46,8 +137,8 @@
         <span>Total</span>
         <strong id="cartTotal">₹0</strong>
       </div>
-      <button id="checkoutBtn" class="btn-primary full-width">Simulate Checkout</button>
-      <p class="hint">Cart persists locally in your browser via <code>localStorage</code>.</p>
+      <button id="checkoutBtn" class="btn-crimson full-width">Simulate Checkout</button>
+      <p class="hint">Cart & wishlist persist locally in your browser via <code>localStorage</code>.</p>
     </div>
   </aside>
   <div id="overlay" class="overlay"></div>
