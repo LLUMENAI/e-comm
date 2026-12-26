@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-26T15:38:00Z",
-  "total_items": 10,
-  "in_stock_items": 8,
+  "generated_at": "2026-12-26T18:45:17.024364+00:00",
+  "total_items": 2,
+  "in_stock_items": 1,
   "products": [
     {
       "id": "aero-lamp",
@@ -15,17 +15,6 @@
       "description": "Matte aluminum body with warm-to-cool stepless dimming and USB-C power."
     },
     {
-      "id": "halo-lightbar",
-      "name": "Halo Monitor Light Bar",
-      "price": 2499,
-      "currency": "INR",
-      "category": "Lighting",
-      "stock": 9,
-      "badge": "Zero Glare",
-      "accent": "#60a5fa",
-      "description": "Asymmetric LED optics that illuminate your desk without washing out your screen."
-    },
-    {
       "id": "obsidian-mug",
       "name": "Obsidian Ceramic Mug",
       "price": 649,
@@ -35,83 +24,6 @@
       "badge": "Restocking",
       "accent": "#a78bfa",
       "description": "350ml double-walled matte black stoneware that keeps coffee warm longer."
-    },
-    {
-      "id": "slate-deskmat",
-      "name": "Slate Felt Desk Mat (XL)",
-      "price": 999,
-      "currency": "INR",
-      "category": "Desk",
-      "stock": 22,
-      "badge": "Popular",
-      "accent": "#94a3b8",
-      "description": "900x400mm charcoal wool-felt mat with anti-slip backing and stitched edges."
-    },
-    {
-      "id": "orbit-stand",
-      "name": "Orbit Aluminum Laptop Stand",
-      "price": 1599,
-      "currency": "INR",
-      "category": "Desk",
-      "stock": 11,
-      "badge": "Ergonomic",
-      "accent": "#2dd4bf",
-      "description": "Foldable CNC-machined riser that lifts laptops 15cm for better posture and airflow."
-    },
-    {
-      "id": "pulse-keycap-set",
-      "name": "Pulse PBT Keycap Set",
-      "price": 2199,
-      "currency": "INR",
-      "category": "Accessories",
-      "stock": 7,
-      "badge": "Limited",
-      "accent": "#f472b6",
-      "description": "120-key double-shot matte PBT set in midnight charcoal with subtle cyan legends."
-    },
-    {
-      "id": "nomad-hub",
-      "name": "Nomad 7-in-1 USB-C Hub",
-      "price": 1799,
-      "currency": "INR",
-      "category": "Accessories",
-      "stock": 16,
-      "badge": "Essential",
-      "accent": "#fbbf24",
-      "description": "Compact aluminum dongle with 4K HDMI, 100W PD pass-through, SD, and 3x USB 3.0."
-    },
-    {
-      "id": "mag-cable-trio",
-      "name": "Braided Magnetic Cable Pack",
-      "price": 599,
-      "currency": "INR",
-      "category": "Accessories",
-      "stock": 30,
-      "badge": "Value Pack",
-      "accent": "#34d399",
-      "description": "Three self-coiling 1.5m nylon USB-C cables rated for 100W fast charging."
-    },
-    {
-      "id": "echo-desk-speaker",
-      "name": "Echo Compact Studio Speaker",
-      "price": 3299,
-      "currency": "INR",
-      "category": "Audio",
-      "stock": 5,
-      "badge": "New",
-      "accent": "#fb7185",
-      "description": "Dual-driver Bluetooth 5.3 and USB-C desktop monitor with a minimalist volume dial."
-    },
-    {
-      "id": "whisper-mic",
-      "name": "Whisper USB Condenser Mic",
-      "price": 2899,
-      "currency": "INR",
-      "category": "Audio",
-      "stock": 0,
-      "badge": "Sold Out",
-      "accent": "#818cf8",
-      "description": "Cardioid pickup pattern with touch-mute LED ring and weighted shock mount."
     }
   ]
 }
