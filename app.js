@@ -54,16 +54,32 @@ function formatINR(amount) {
 
 async function loadCatalog() {
   try {
-    const res = await fetch("data/catalog.json");
+    // Cache-busting query string + no-store guarantees the latest catalog.json is fetched
+    const res = await fetch(`./data/catalog.json?t=${Date.now()}`, {
+      cache: "no-store"
+    });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
     const data = await res.json();
-    state.products = data.products?.length ? data.products : FALLBACK_PRODUCTS;
-    const updated = data.generated_at ? new Date(data.generated_at).toLocaleString() : "Demo Mode";
-    metaEl.textContent = `${state.products.length} products (${state.products.filter(p => p.stock > 0).length} in stock) • Last compiled: ${updated}`;
-  } catch {
+    const list = Array.isArray(data) ? data : data.products;
+
+    if (!Array.isArray(list) || list.length === 0) {
+      throw new Error("catalog.json is empty or missing a 'products' array");
+    }
+
+    state.products = list;
+    const inStock = state.products.filter(p => Number(p.stock) > 0).length;
+    const updated = data.generated_at
+      ? new Date(data.generated_at).toLocaleString()
+      : "Live from data/catalog.json";
+
+    metaEl.textContent = `${state.products.length} products (${inStock} in stock) • Updated: ${updated}`;
+  } catch (err) {
+    console.warn("Could not load data/catalog.json:", err);
     state.products = FALLBACK_PRODUCTS;
-    metaEl.textContent = `${state.products.length} sample products loaded (create data/catalog.json to sync with GitHub Actions).`;
+    metaEl.textContent = `Fallback mode (${err.message}) — showing ${state.products.length} sample items.`;
   }
+
   renderCategoryControls();
   renderProducts();
   renderCart();
