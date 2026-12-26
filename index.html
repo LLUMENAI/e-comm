@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitStore — Zero-Backend Storefront</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>GitStore</span>
+    </div>
+    <div class="actions">
+      <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products" />
+      <button id="themeToggle" class="btn-ghost" aria-label="Toggle theme">☀️</button>
+      <button id="cartToggle" class="btn-primary">
+        Cart (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">ZERO-BACKEND • GIT-DRIVEN COMMERCE</p>
+      <h1>Every product is a commit.</h1>
+      <p class="subtitle">
+        Inventory, pricing, and stock live as JSON files in GitHub. Actions compile the catalog on every push.
+      </p>
+      <div id="catalogMeta" class="meta-bar">Loading catalog...</div>
+    </section>
+
+    <div id="categoryFilters" class="filters"></div>
+    <section id="productGrid" class="grid"></section>
+  </main>
+
+  <aside id="cartDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <button id="closeCart" class="btn-ghost" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <button id="checkoutBtn" class="btn-primary full-width">Simulate Checkout</button>
+      <p class="hint">Cart persists locally in your browser via <code>localStorage</code>.</p>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
