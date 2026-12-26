@@ -1,0 +1,11 @@
+{
+  "id": "nomad-hub",
+  "name": "Nomad 7-in-1 USB-C Hub",
+  "price": 1799,
+  "currency": "INR",
+  "category": "Accessories",
+  "stock": 16,
+  "badge": "Essential",
+  "accent": "#fbbf24",
+  "description": "Compact aluminum dongle with 4K HDMI, 100W PD pass-through, SD, and 3x USB 3.0."
+}
