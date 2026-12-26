@@ -1,0 +1,11 @@
+{
+  "id": "whisper-mic",
+  "name": "Whisper USB Condenser Mic",
+  "price": 2899,
+  "currency": "INR",
+  "category": "Audio",
+  "stock": 0,
+  "badge": "Sold Out",
+  "accent": "#818cf8",
+  "description": "Cardioid pickup pattern with touch-mute LED ring and weighted shock mount."
+}

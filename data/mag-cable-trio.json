@@ -1,0 +1,11 @@
+{
+  "id": "mag-cable-trio",
+  "name": "Braided Magnetic Cable Pack",
+  "price": 599,
+  "currency": "INR",
+  "category": "Accessories",
+  "stock": 30,
+  "badge": "Value Pack",
+  "accent": "#34d399",
+  "description": "Three self-coiling 1.5m nylon USB-C cables rated for 100W fast charging."
+}

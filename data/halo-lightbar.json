@@ -1,0 +1,11 @@
+{
+  "id": "halo-lightbar",
+  "name": "Halo Monitor Light Bar",
+  "price": 2499,
+  "currency": "INR",
+  "category": "Lighting",
+  "stock": 9,
+  "badge": "Zero Glare",
+  "accent": "#60a5fa",
+  "description": "Asymmetric LED optics that illuminate your desk without washing out your screen."
+}
