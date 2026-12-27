@@ -170,8 +170,8 @@ const HERO_SLIDES = [
 ];
 
 const DEFAULT_ADDRESSES = [
-  { id: 'addr-1', label: 'Home', name: 'James Collins', street: '280 Suzanne Throughway', city: 'Broombury', state: 'Bihar', zip: '45801', phone: '+44 000 000 0001', isDefault: true },
-  { id: 'addr-2', label: 'Office', name: 'James Collins', street: '175 Business Park Blvd', city: 'Gottland', state: 'Uttar Pradesh', zip: '57035', phone: '+44 000 000 0002', isDefault: false }
+  { id: 'addr-1', label: 'Home', name: 'Fuzzy Kernel', street: '280 Suzanne Throughway', city: 'Broombury', state: 'Bihar', zip: '45801', phone: '+91 000 000 001', isDefault: true },
+  { id: 'addr-2', label: 'Office', name: 'Fuzzy Kernels', street: '175 Business Park Blvd', city: 'Gottland', state: 'Uttar Pradesh', zip: '57035', phone: '+91 000 000 002', isDefault: false }
 ];
 
 const DEFAULT_ORDERS = [
@@ -270,9 +270,9 @@ const state = {
   accountTab: 'info',
   orderTab: 'all',
   user: JSON.parse(localStorage.getItem('oncart_user') || JSON.stringify({
-    name: 'James Collins',
-    email: 'james.collins@oncart.io',
-    phone: '+44 000 000 0001',
+    name: 'Fuzzy Kernel',
+    email: 'you@example.com',
+    phone: '+91 000 000 001',
     twoFA: false
   })),
   cart: JSON.parse(localStorage.getItem('oncart_cart') || JSON.stringify([
