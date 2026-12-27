@@ -1,148 +1,300 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GitStore — Zero-Backend Storefront</title>
+  <title>ONCART </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              dark: '#111111',
+              surface: '#1a1a1a',
+              border: '#262626',
+              accent: '#e11d48',
+              accentSoft: '#fb7185'
+            }
+          }
+        }
+      }
+    };
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <!-- Top Utility Bar -->
-  <div class="utility-bar">
-    <div class="container utility-inner">
-      <div class="utility-left">
-        <span>GitStore • Zero-Backend Git-Driven Commerce</span>
-      </div>
-      <div class="utility-right">
-        <button id="themeToggle" class="util-btn" aria-label="Toggle theme">☀️ Light Mode</button>
-        <span class="sep">|</span>
-        <span class="util-text">INR (₹)</span>
-        <span class="sep">|</span>
-        <a href="#products" class="util-link">Shop</a>
-      </div>
-    </div>
-  </div>
+<body class="bg-gray-50 text-zinc-900 dark:bg-[#111111] dark:text-white min-h-screen flex flex-col">
 
-  <!-- Main Header -->
-  <header class="main-header">
-    <div class="container header-inner">
-      <a href="#home" class="brand">gitstore<span class="brand-dot">.</span></a>
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#home" class="nav-link active" data-nav="home">Home</a>
-        <a href="#trending" class="nav-link" data-nav="trending">Trending</a>
-        <a href="#products" class="nav-link" data-nav="shop">Shop</a>
-        <a href="#products" class="nav-link" data-nav="deals">Deals</a>
-        <a href="#about" class="nav-link" data-nav="about">About</a>
+  <!-- Top Sticky Navbar -->
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-[#111111]/95 backdrop-blur-md border-b border-gray-200 dark:border-[#262626]">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-8 h-8 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-[#111111] flex items-center justify-center shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </div>
+        <span class="text-xl font-extrabold tracking-tight">ONCART</span>
+      </button>
+
+      <!-- Center Nav Links (Desktop) -->
+      <nav id="mainNav" class="hidden md:flex items-center gap-1 lg:gap-2">
+        <button data-mega="Men" class="nav-link px-3 py-2 text-sm font-medium rounded-lg hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition">Men</button>
+        <button data-mega="Women" class="nav-link px-3 py-2 text-sm font-medium rounded-lg hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition">Women</button>
+        <button data-mega="Kids" class="nav-link px-3 py-2 text-sm font-medium rounded-lg hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition">Kids</button>
+        <button data-mega="Accessories" class="nav-link px-3 py-2 text-sm font-medium rounded-lg hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition">Accessories</button>
+        <button data-mega="Sale" class="nav-link px-3 py-2 text-sm font-medium rounded-lg hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition text-rose-600 dark:text-rose-400">Sale</button>
+        <button onclick="showToast('ONCART App download link copied to clipboard!')" class="ml-2 px-3.5 py-1.5 text-xs font-semibold rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-500/25 transition flex items-center gap-1">
+          <span>↓</span> Download
+        </button>
       </nav>
 
-      <div class="header-icons">
-        <button id="wishlistBtn" class="icon-btn" title="Wishlist" aria-label="Wishlist">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-          </svg>
-          <span id="wishlistCount" class="icon-badge">0</span>
+      <!-- Right Icons -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <button id="headerThemeBtn" onclick="toggleTheme()" title="Toggle Light/Dark Mode" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition text-zinc-700 dark:text-zinc-300" aria-label="Toggle theme">
+          <svg id="themeIconSun" class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
 
-        <button id="cartToggle" class="icon-btn cart-btn" title="Open cart" aria-label="Open cart">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-          </svg>
-          <span id="cartCount" class="icon-badge">0</span>
-          <span id="headerTotal" class="cart-total-text">₹0</span>
+        <button onclick="toggleSearchBar()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition" aria-label="Search">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
+
+        <button onclick="openCartDrawer()" class="relative p-2 rounded-full hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition" aria-label="Open Cart">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span id="cartBadge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- User Avatar Dropdown Trigger -->
+        <div class="relative">
+          <button id="userMenuBtn" onclick="toggleUserDropdown(event)" class="w-9 h-9 rounded-full overflow-hidden border-2 border-gray-200 dark:border-[#333] hover:border-rose-500 transition focus:outline-none">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="User avatar" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/80x80/262626/ffffff?text=JC'" />
+          </button>
+
+          <div id="userDropdown" class="hidden absolute right-0 mt-2 w-60 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded-2xl shadow-2xl overflow-hidden z-50 animate-fade">
+            <div class="px-4 py-3 border-b border-gray-200 dark:border-[#262626] flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Avatar" class="w-9 h-9 rounded-full object-cover" />
+              <div class="min-w-0">
+                <p id="dropdownUserName" class="text-sm font-semibold truncate">Fuzzy K</p>
+                <p id="dropdownUserEmail" class="text-xs text-gray-500 dark:text-[#a0a0a0] truncate">fuzzykernel@oncart.io</p>
+              </div>
+            </div>
+            <div class="py-1.5 text-sm">
+              <button onclick="openAccountTab('info')" class="w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-[#262626] flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Personal Info
+              </button>
+              <button onclick="openAccountTab('orders')" class="w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-[#262626] flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                Orders
+              </button>
+              <button onclick="navigate('cart'); closeUserDropdown()" class="w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-[#262626] flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                Cart
+              </button>
+              <button onclick="openAccountTab('addresses')" class="w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-[#262626] flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Addresses
+              </button>
+              <button onclick="toggleTheme()" class="w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-[#262626] flex items-center justify-between">
+                <span class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41"/></svg>
+                  Change Appearance
+                </span>
+                <span id="themeLabelBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-gray-200 dark:bg-[#262626]">Dark</span>
+              </button>
+            </div>
+            <div class="border-t border-gray-200 dark:border-[#262626] py-1.5">
+              <button onclick="showToast('Logged out (Demo Mode)'); closeUserDropdown()" class="w-full px-4 py-2 text-left text-sm text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 flex items-center gap-2.5 font-medium">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                Log Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div id="searchBar" class="hidden border-t border-gray-200 dark:border-[#262626] bg-white dark:bg-[#141414]">
+      <div class="max-w-3xl mx-auto px-4 py-3 flex items-center gap-3">
+        <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="globalSearchInput" type="text" placeholder="Search sneakers, jackets, hoodies, trousers..." class="w-full bg-transparent text-sm focus:outline-none placeholder:text-gray-400 dark:placeholder:text-zinc-500" />
+        <button onclick="submitGlobalSearch()" class="px-4 py-1.5 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-[#111111] text-xs font-semibold">Search</button>
+        <button onclick="toggleSearchBar()" class="p-1 text-gray-400 hover:text-white">✕</button>
+      </div>
+    </div>
+
+    <!-- Interactive Mega Menu -->
+    <div id="megaMenu" class="mega-menu hidden-menu absolute left-0 right-0 top-16 bg-white dark:bg-[#141414] border-b border-gray-200 dark:border-[#262626] shadow-2xl z-40">
+      <div id="megaMenuContent" class="max-w-[1400px] mx-auto px-6 lg:px-10 py-8"></div>
+      <div class="border-t border-gray-200 dark:border-[#262626] bg-gray-50 dark:bg-[#111111]">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-10 py-3 flex flex-wrap items-center justify-center gap-6 sm:gap-12 text-xs font-medium text-gray-600 dark:text-[#a0a0a0]">
+          <button onclick="filterAndGo('All','Shoes')" class="flex items-center gap-2 hover:text-zinc-900 dark:hover:text-white transition">👟 <span>Shoes</span></button>
+          <button onclick="filterAndGo('Accessories','All')" class="flex items-center gap-2 hover:text-zinc-900 dark:hover:text-white transition">🕶️ <span>Accessories</span></button>
+          <button onclick="filterAndGo('Accessories','All')" class="flex items-center gap-2 hover:text-zinc-900 dark:hover:text-white transition">🎒 <span>Backpacks</span></button>
+          <button onclick="filterAndGo('All','Jackets')" class="flex items-center gap-2 hover:text-zinc-900 dark:hover:text-white transition">🧥 <span>Jackets</span></button>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Crimson Category + Search Bar (inspired by mekog. layout) -->
-  <div class="search-strip">
-    <div class="container search-strip-inner">
-      <div class="cat-dropdown-wrap">
-        <button id="catMenuBtn" class="all-cat-btn" aria-expanded="false">
-          <span class="hamburger">☰</span>
-          <span>ALL CATEGORIES</span>
-          <span class="caret">▾</span>
-        </button>
-        <div id="catDropdown" class="cat-dropdown hidden"></div>
-      </div>
+  <!-- Main SPA View Container -->
+  <main id="appMain" class="flex-1 w-full"></main>
 
-      <form id="searchForm" class="search-box" role="search">
-        <input id="searchInput" type="search" placeholder="Enter your keyword..." aria-label="Search products" />
-        <button type="submit" class="search-submit">Search</button>
+  <!-- Slide-over Cart Drawer -->
+  <div id="cartDrawerBackdrop" onclick="closeCartDrawer()" class="hidden fixed inset-0 bg-black/60 backdrop-blur-[2px] z-[60]"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-[#161616] border-l border-gray-200 dark:border-[#262626] z-[70] translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="px-5 py-4 border-b border-gray-200 dark:border-[#262626] flex items-center justify-between">
+      <h2 class="text-base font-bold">Cart (<span id="drawerCartCount">0</span> items)</h2>
+      <button onclick="closeCartDrawer()" class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-[#262626] text-sm">Esc ✕</button>
+    </div>
+
+    <div class="mx-4 mt-4 p-3.5 rounded-xl bg-gradient-to-r from-rose-600/90 to-indigo-600/90 text-white">
+      <p class="text-xs font-bold">🎁 Choose your free gift</p>
+      <p class="text-[11px] text-white/90 mt-0.5">When you spend $50. Use code <span class="font-bold underline">SUMMER</span>.</p>
+    </div>
+
+    <div id="cartDrawerItems" class="flex-1 overflow-y-auto px-4 py-4 space-y-3"></div>
+
+    <div class="p-5 border-t border-gray-200 dark:border-[#262626] bg-gray-50 dark:bg-[#111111]">
+      <div class="flex items-center justify-between text-sm mb-1">
+        <span class="text-gray-500 dark:text-[#a0a0a0]">Subtotal</span>
+        <span id="drawerSubtotal" class="text-lg font-bold">$0</span>
+      </div>
+      <p class="text-[11px] text-gray-500 dark:text-[#a0a0a0] mb-4">Shipping, taxes and discounts are calculated at checkout.</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="closeCartDrawer(); navigate('cart');" class="py-2.5 rounded-xl border border-gray-300 dark:border-[#333] text-sm font-semibold hover:bg-gray-100 dark:hover:bg-[#222] transition">View cart</button>
+        <button onclick="closeCartDrawer(); simulateCheckout();" class="py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-[#111111] text-sm font-semibold hover:opacity-90 transition">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Edit Address Modal -->
+  <div id="addressModal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4">
+    <div onclick="closeAddressModal()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-lg bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded-2xl shadow-2xl p-6 animate-fade">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="addressModalTitle" class="text-lg font-bold">Edit Address</h3>
+        <button onclick="closeAddressModal()" class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-[#262626]">✕</button>
+      </div>
+      <form id="addressForm" onsubmit="saveAddress(event)" class="space-y-3.5 text-sm">
+        <input type="hidden" id="addrId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-500 dark:text-[#a0a0a0] mb-1">Label (e.g. Home, Office)</label>
+            <input id="addrLabel" required class="w-full px-3 py-2 rounded-lg bg-gray-100 dark:bg-[#111111] border border-gray-200 dark:border-[#262626] focus:outline-none focus:border-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-500 dark:text-[#a0a0a0] mb-1">Full name</label>
+            <input id="addrName" required class="w-full px-3 py-2 rounded-lg bg-gray-100 dark:bg-[#111111] border border-gray-200 dark:border-[#262626] focus:outline-none focus:border-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-500 dark:text-[#a0a0a0] mb-1">Street Address</label>
+          <input id="addrStreet" required class="w-full px-3 py-2 rounded-lg bg-gray-100 dark:bg-[#111111] border border-gray-200 dark:border-[#262626] focus:outline-none focus:border-white" />
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs text-gray-500 dark:text-[#a0a0a0] mb-1">City</label>
+            <input id="addrCity" required class="w-full px-3 py-2 rounded-lg bg-gray-100 dark:bg-[#111111] border border-gray-200 dark:border-[#262626] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-500 dark:text-[#a0a0a0] mb-1">State</label>
+            <input id="addrState" required class="w-full px-3 py-2 rounded-lg bg-gray-100 dark:bg-[#111111] border border-gray-200 dark:border-[#262626] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-500 dark:text-[#a0a0a0] mb-1">Zip Code</label>
+            <input id="addrZip" required class="w-full px-3 py-2 rounded-lg bg-gray-100 dark:bg-[#111111] border border-gray-200 dark:border-[#262626] focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-500 dark:text-[#a0a0a0] mb-1">Phone</label>
+          <input id="addrPhone" required class="w-full px-3 py-2 rounded-lg bg-gray-100 dark:bg-[#111111] border border-gray-200 dark:border-[#262626] focus:outline-none" />
+        </div>
+        <label class="flex items-center gap-2 text-xs text-gray-500 dark:text-[#a0a0a0] pt-1">
+          <input id="addrDefault" type="checkbox" class="rounded" />
+          Make this my default address
+        </label>
+        <div class="pt-3 flex flex-col gap-2">
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition">Update Address</button>
+          <button type="button" onclick="closeAddressModal()" class="w-full py-2.5 rounded-xl bg-rose-600/15 text-rose-500 hover:bg-rose-600/25 font-semibold transition">Cancel</button>
+        </div>
       </form>
     </div>
   </div>
 
-  <!-- Hero Banner -->
-  <section id="home" class="hero">
-    <div class="container hero-inner">
-      <div class="hero-content">
-        <p class="hero-eyebrow">NEW ARRIVAL • ZERO-BACKEND STORE</p>
-        <h1 id="heroTitle">Minimal Desk Setup<br />Mega Bundle</h1>
-        <p id="heroDesc" class="hero-desc">
-          Inventory, pricing, and stock live as JSON files in GitHub. Every commit updates the live storefront automatically.
-        </p>
-        <div class="hero-cta-row">
-          <button id="heroShopBtn" class="btn-crimson">Shop now</button>
-          <button id="heroFilterBtn" class="btn-outline-light">View In Stock</button>
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 dark:border-[#262626] bg-white dark:bg-[#0d0d0d] mt-16">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 border-b border-gray-200 dark:border-[#262626]">
+        <div>
+          <h3 class="text-lg font-bold">Subscribe & get 10% off</h3>
+          <p class="text-sm text-gray-500 dark:text-[#a0a0a0]">Get early access to drops, exclusive offers, and style updates.</p>
         </div>
-        <div class="hero-dots" role="tablist" aria-label="Hero slides">
-          <button class="dot active" data-slide="0" aria-label="Slide 1"></button>
-          <button class="dot" data-slide="1" aria-label="Slide 2"></button>
-          <button class="dot" data-slide="2" aria-label="Slide 3"></button>
+        <form onsubmit="handleNewsletter(event)" class="flex w-full md:w-auto gap-2">
+          <input type="email" required placeholder="Enter your email" class="flex-1 md:w-72 px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] text-sm focus:outline-none focus:border-rose-500" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-[#111111] text-sm font-semibold hover:opacity-90 transition">Sign up</button>
+        </form>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 py-10 text-sm">
+        <div>
+          <h4 class="font-bold mb-3">Help</h4>
+          <ul class="space-y-2 text-gray-500 dark:text-[#a0a0a0]">
+            <li><button onclick="showToast('Help Center opened')" class="hover:text-white transition">Help Center</button></li>
+            <li><button onclick="showToast('FAQs opened')" class="hover:text-white transition">FAQs</button></li>
+            <li><button onclick="openAccountTab('orders')" class="hover:text-white transition">Order Status</button></li>
+            <li><button onclick="showToast('30-day free returns policy')" class="hover:text-white transition">Returns & Exchanges</button></li>
+            <li><button onclick="showToast('Support: hello@oncart.io')" class="hover:text-white transition">Contact Us</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-3">Resources</h4>
+          <ul class="space-y-2 text-gray-500 dark:text-[#a0a0a0]">
+            <li><button onclick="showToast('Gift Cards coming soon!')" class="hover:text-white transition">Gift Cards</button></li>
+            <li><button onclick="showToast('Store Locator opened')" class="hover:text-white transition">Find a Store</button></li>
+            <li><button onclick="showToast('ONCART Membership active')" class="hover:text-white transition">Membership</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-3">Company</h4>
+          <ul class="space-y-2 text-gray-500 dark:text-[#a0a0a0]">
+            <li><button onclick="showToast('ONCART Newsroom')" class="hover:text-white transition">Newsroom</button></li>
+            <li><button onclick="showToast('New Features')" class="hover:text-white transition">New Features</button></li>
+            <li><button onclick="showToast('Careers at ONCART')" class="hover:text-white transition">Careers</button></li>
+            <li><button onclick="showToast('Investor Relations')" class="hover:text-white transition">Investors</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-3">Location</h4>
+          <p class="text-gray-500 dark:text-[#a0a0a0] mb-4">🌐 India / Global (USD $)</p>
+          <p id="catalogStatus" class="text-[11px] text-gray-400">Loading catalog...</p>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="hero-card-preview">
-          <span class="preview-pill">Featured</span>
-          <div id="heroPreviewIcon" class="preview-icon">💡</div>
-          <strong id="heroPreviewName">Aero Minimal Desk Lamp</strong>
-          <span id="heroPreviewPrice" class="preview-price">₹1,899</span>
+
+      <div class="pt-6 border-t border-gray-200 dark:border-[#262626] flex flex-wrap items-center justify-between gap-4 text-xs text-gray-500 dark:text-[#a0a0a0]">
+        <p>© 2026 ONCART, Inc. All rights reserved.</p>
+        <div class="flex gap-5">
+          <span>Terms</span>
+          <span>Privacy</span>
+          <span>Your Privacy Choices</span>
         </div>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <!-- Search Trending Section -->
-  <main class="container main-content">
-    <section id="trending" class="trending-section">
-      <div class="section-header">
-        <h2>Search Trending</h2>
-        <div id="trendingTabs" class="trending-tabs"></div>
-      </div>
-      <div id="catalogMeta" class="meta-bar">Loading catalog...</div>
-      <section id="productGrid" class="product-grid"></section>
-    </section>
-
-    <section id="about" class="about-strip">
-      <div>
-        <h3>Every product is a Git commit.</h3>
-        <p>Edit any file in <code>products/</code> and push to <code>main</code>—GitHub Actions compiles <code>data/catalog.json</code> and deploys straight to GitHub Pages with zero backend costs.</p>
-      </div>
-      <a href="#home" class="btn-crimson">Back to Top</a>
-    </section>
-  </main>
-
-  <!-- Cart Drawer -->
-  <aside id="cartDrawer" class="drawer" aria-hidden="true">
-    <div class="drawer-header">
-      <h2>Your Cart</h2>
-      <button id="closeCart" class="icon-btn" aria-label="Close cart">✕</button>
-    </div>
-    <div id="cartItems" class="drawer-body"></div>
-    <div class="drawer-footer">
-      <div class="total-row">
-        <span>Total</span>
-        <strong id="cartTotal">₹0</strong>
-      </div>
-      <button id="checkoutBtn" class="btn-crimson full-width">Simulate Checkout</button>
-      <p class="hint">Cart & wishlist persist locally in your browser via <code>localStorage</code>.</p>
-    </div>
-  </aside>
-  <div id="overlay" class="overlay"></div>
-
-  <script src="app.js" type="module"></script>
+  <script src="app.js"></script>
 </body>
 </html>
