@@ -1,0 +1,21 @@
+{
+  "id": "womens-faux-fur-coat",
+  "title": "Noir Faux Fur Coat",
+  "category": "Jackets",
+  "gender": "Women",
+  "price": 165,
+  "trending": true,
+  "rating": 4.9,
+  "reviewCount": 54,
+  "colors": [
+    { "name": "Noir", "hex": "#18181b" },
+    { "name": "Mocha", "hex": "#78350f" }
+  ],
+  "sizes": ["6.0", "7.0", "8.0", "9.0", "10.0"],
+  "fit": "Regular Fit",
+  "description": "Plush cruelty-free tailored coat featuring a structured collar, satin lining, and concealed hook closures.",
+  "images": [
+    "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "classic-denim-jacket",
+  "title": "Classic Denim Jacket",
+  "category": "Jackets",
+  "gender": "Men",
+  "price": 118,
+  "trending": true,
+  "rating": 4.9,
+  "reviewCount": 31,
+  "colors": [
+    { "name": "Midnight", "hex": "#1e293b" },
+    { "name": "Indigo", "hex": "#3b82f6" }
+  ],
+  "sizes": ["7.0", "8.0", "9.0", "10.0", "11.0", "12.0"],
+  "fit": "Regular Fit",
+  "description": "Heavyweight 13oz cotton denim jacket with matte metal hardware, dual chest pockets, and tonal stitching.",
+  "images": [
+    "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80"
+  ]
+}

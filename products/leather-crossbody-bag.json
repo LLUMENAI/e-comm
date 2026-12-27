@@ -1,0 +1,21 @@
+{
+  "id": "leather-crossbody-bag",
+  "title": "Minimal Leather Tote",
+  "category": "Accessories",
+  "gender": "Women",
+  "price": 95,
+  "trending": true,
+  "rating": 4.8,
+  "reviewCount": 29,
+  "colors": [
+    { "name": "Espresso", "hex": "#451a03" },
+    { "name": "Black", "hex": "#111111" }
+  ],
+  "sizes": ["One Size"],
+  "fit": "One Size",
+  "description": "Full-grain matte leather carryall sized to fit a 14-inch laptop with internal suede zip pouch.",
+  "images": [
+    "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80"
+  ]
+}

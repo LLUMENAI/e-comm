@@ -1,0 +1,21 @@
+{
+  "id": "womens-tailored-trousers",
+  "title": "Pleated Wide Trousers",
+  "category": "Trousers",
+  "gender": "Women",
+  "price": 78,
+  "trending": true,
+  "rating": 4.7,
+  "reviewCount": 19,
+  "colors": [
+    { "name": "Sand", "hex": "#d6d3d1" },
+    { "name": "Black", "hex": "#111111" }
+  ],
+  "sizes": ["6.0", "6.5", "7.0", "8.0", "9.0"],
+  "fit": "Relaxed Fit",
+  "description": "Fluid high-waisted trousers with sharp front pleats and effortless drape from desk to dinner.",
+  "images": [
+    "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=80"
+  ]
+}
